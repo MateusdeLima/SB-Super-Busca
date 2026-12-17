@@ -1,0 +1,43 @@
+{
+    "manifest_version": 3,
+    "name": "SB - Super Busca",
+    "version": "1.0",
+    "description": "Uma extensão para buscar múltiplas palavras simultaneamente (Super Control F)",
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "Imagem/Gemini_Generated_Image_ao2wzhao2wzhao2w.png",
+            "48": "Imagem/Gemini_Generated_Image_ao2wzhao2wzhao2w.png",
+            "128": "Imagem/Gemini_Generated_Image_ao2wzhao2wzhao2w.png"
+        }
+    },
+    "commands": {
+        "_execute_action": {
+            "suggested_key": {
+                "default": "Ctrl+Q",
+                "mac": "Command+Q"
+            },
+            "description": "Abrir o Super Busca"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "permissions": [
+        "activeTab",
+        "scripting"
+    ],
+    "icons": {
+        "16": "Imagem/Gemini_Generated_Image_ao2wzhao2wzhao2w.png",
+        "48": "Imagem/Gemini_Generated_Image_ao2wzhao2wzhao2w.png",
+        "128": "Imagem/Gemini_Generated_Image_ao2wzhao2wzhao2w.png"
+    }
+}

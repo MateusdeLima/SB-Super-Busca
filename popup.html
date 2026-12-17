@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 350px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 0;
+            margin: 0;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            padding: 24px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            color: #1a73e8;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            background: #fff;
+            transition: all 0.2s;
+            box-sizing: border-box;
+            height: 40px;
+            overflow: hidden;
+            /* Mantém tudo rigidamente dentro da borda */
+            padding-right: 6px;
+            /* Distância estética das setas para a borda direita */
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, .2);
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            /* Impede que o texto muito grande empurre as setas para fora */
+            padding: 0 12px;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            height: 100%;
+            box-sizing: border-box;
+            text-overflow: ellipsis;
+            /* Bota ... no fim se o texto for gigante */
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            visibility: hidden;
+            flex-shrink: 0;
+            /* Blinda a área das setinhas de ser encolhida/esmagada */
+        }
+
+        #matchCount {
+            font-size: 13px;
+            color: #5f6368;
+            margin-right: 8px;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #5f6368;
+            cursor: pointer;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            border-radius: 4px;
+            padding: 0;
+            margin: 0;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: #e8eaed;
+            color: #202124;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .main-btn {
+            flex: 1;
+            padding: 0;
+            height: 40px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        #searchBtn {
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        #searchBtn:hover {
+            background-color: #1557b0;
+        }
+
+        #clearBtn {
+            background-color: #f1f3f4;
+            color: #3c4043;
+            border: 1px solid #dadce0;
+        }
+
+        #clearBtn:hover {
+            background-color: #e8eaed;
+        }
+
+        .hints {
+            font-size: 13px;
+            color: #5f6368;
+            margin-top: 20px;
+            text-align: center;
+            line-height: 1.6;
+            background: #eef2f5;
+            padding: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="logo-text">SB - Super Busca</h1>
+        </div>
+        <div class="search-box">
+            <div class="input-wrapper">
+                <input type="text" id="searchInput" placeholder="Buscar... (ex: cores, M, 37)">
+                <div class="nav-controls" id="navControls">
+                    <span id="matchCount">0/0</span>
+                    <div class="nav-buttons">
+                        <button class="nav-btn" id="prevBtn" title="Anterior">▲</button>
+                        <button class="nav-btn" id="nextBtn" title="Próximo">▼</button>
+                    </div>
+                </div>
+            </div>
+            <div class="button-group">
+                <button class="main-btn" id="searchBtn">Pesquisar</button>
+                <button class="main-btn" id="clearBtn">Limpar</button>
+            </div>
+        </div>
+        <div class="hints">
+            Use <b>espaço</b> ou <b>vírgula</b> para separar.<br>
+            Para frases exatas, use parênteses: <br><b>Preto, (Vida curta), 35</b>
+            <div
+                style="margin-top: 10px; padding-top: 8px; border-top: 1px solid #dcdfe3; font-size: 12px; color: #1a73e8;">
+                <span style="font-size: 14px; vertical-align: text-bottom;">⚡</span> <b>Atalho:</b> pressione <b>Ctrl +
+                    Q</b> para abrir
+            </div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
